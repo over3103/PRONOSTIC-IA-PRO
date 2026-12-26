@@ -1,0 +1,26 @@
+PRONOSTIC IA PRO — VERSION 2
+
+FONCTIONS INTÉGRÉES
+- Calendrier des matchs par date et matchs en direct (API-Football).
+- Sélection d'une rencontre et analyse des deux équipes.
+- Import des moyennes saisonnières domicile/extérieur quand l'API les fournit.
+- Calcul probabiliste Poisson : 1X2, double chance, over/under 1,5 / 2,5 / 3,5, BTTS et scores exacts.
+- Classements des championnats.
+- Constructeur de tickets avec probabilité combinée théorique.
+- Historique local des analyses (50 dernières).
+- Interface installable PWA et cache hors ligne de l'interface.
+
+POUR ACTIVER LES DONNÉES RÉELLES
+1. Créer un compte sur https://dashboard.api-football.com/
+2. Récupérer la clé API.
+3. Héberger le dossier sur une adresse HTTPS (par exemple GitHub Pages).
+4. Ouvrir le site dans Chrome, onglet Connexion, coller la clé et tester.
+5. Utiliser ensuite l'onglet Matchs.
+
+IMPORTANT
+- Le plan gratuit API-Football annonce 100 requêtes/jour. L'API demande une clé.
+- Les données disponibles (blessures, cotes, compositions, statistiques) dépendent du championnat, de la saison et de la couverture réelle de l'API. Cette version n'affiche pas de fausses données si un endpoint manque.
+- Cette version récupère le calendrier, les classements et les moyennes statistiques d'équipe. Les blessures, cotes, compositions, corners/cartons et H2H sont des extensions prévues mais non encore branchées dans l'interface.
+- La clé est stockée localement dans le navigateur. Ne publiez pas cette version avec votre clé personnelle; pour un produit public, il faut un petit serveur intermédiaire qui protège la clé.
+- La PWA est installable via HTTPS. Le mode hors ligne conserve l'interface, mais pas l'actualisation des matchs ni des données distantes.
+- Le modèle Poisson est une estimation mathématique, pas une garantie de résultat ni un conseil de mise.
