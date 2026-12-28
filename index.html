@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>PRONOSTIC IA PRO MAX</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142842;--gold:#f4c45e;--text:#edf3fb;--muted:#9eb0c7;--line:#29405c;--green:#35c98a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#07111f,#0b1d31 60%,#10182a);color:var(--text);font:15px system-ui,Arial,sans-serif}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#07111feF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:clamp(19px,4vw,27px)}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:linear-gradient(145deg,var(--panel),#0c192a);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 12px 30px #0002}
+h2{font-size:17px;margin:0 0 13px;color:var(--gold)}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#091728;color:var(--text);width:100%}
+button{background:var(--gold);color:#17202d;font-weight:800;border:0;cursor:pointer}button.secondary{background:#203852;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}.status{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.5}
+.fixture{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#0a192b}.fixture-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.teams{font-size:16px;font-weight:800;margin:9px 0}.league{color:var(--gold);font-size:12px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#1c3850;color:#c9d9ec}.result{background:#0a1828;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.metric{display:inline-block;margin:5px 5px 0 0;padding:8px 10px;background:#142943;border-radius:9px;font-size:13px}.good{color:var(--green)}.warning{color:var(--gold)}.muted{color:var(--muted)}.hidden{display:none}.small{font-size:12px;color:var(--muted);line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}header{position:static}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRONOSTIC <span>IA PRO MAX</span></div><div class="tag">Analyse footballistique • Statistiques • Probabilités</div></header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>⚙️ Configuration API</h2>
+<label>Votre clé API-Football</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="Collez votre clé API ici">
+<div class="row" style="margin-top:10px"><button id="saveKey">Enregistrer la clé</button><button class="secondary" id="testKey">Tester</button></div>
+<div id="apiStatus" class="status">La clé est conservée uniquement dans le stockage local de ce navigateur. Ne la publiez jamais sur GitHub.</div>
+</section>
+<section class="card">
+<h2>📅 Rencontres</h2>
+<label>Date des matchs</label><input id="matchDate" type="date">
+<div class="row" style="margin-top:10px"><button id="loadMatches">Afficher les matchs</button><button class="secondary" id="liveMatches">En direct</button></div>
+<div id="quota" class="status">Quota API : disponible après une requête.</div>
+</section>
+</div>
+<section class="card">
+<h2>⚽ Matchs disponibles</h2><div id="matches" class="small">Enregistrez votre clé API puis chargez les rencontres.</div>
+</section>
+<section class="card">
+<h2>🧠 Analyse avancée</h2>
+<div id="analysis" class="small">Sélectionnez « Analyser » sur une rencontre pour obtenir les données disponibles et les probabilités du fournisseur.</div>
+</section>
+<section class="card">
+<h2>📌 Historique local</h2><div id="history" class="small">Vos analyses enregistrées apparaîtront ici sur cet appareil.</div>
+</section>
+<div class="card small"><b class="warning">Important :</b> les probabilités sont des estimations statistiques, pas des certitudes. Aucun pronostic ne garantit un gain. Vérifiez les compositions, blessures, cotes et informations récentes avant toute décision. L'API peut ne pas couvrir toutes les compétitions ou toutes les statistiques.</div>
+</main>
+<footer>PRONOSTIC IA PRO MAX • Outil d'aide à l'analyse — Jouez de manière responsable.</footer>
+<script>
+const API='https://v3.football.api-sports.io';
+const $=id=>document.getElementById(id);
+let fixtures=[];
+const today=new Date(); $('matchDate').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function key(){return localStorage.getItem('pimax_api_key')||$('apiKey').value.trim()}
+function setStatus(t,ok=false){$('apiStatus').textContent=t;$('apiStatus').className='status '+(ok?'good':'warning')}
+async function api(path){
+ const k=key(); if(!k) throw new Error('Veuillez enregistrer votre clé API.');
+ const r=await fetch(API+path,{method:'GET',headers:{'x-apisports-key':k}});
+ const remain=r.headers.get('x-ratelimit-requests-remaining'); const limit=r.headers.get('x-ratelimit-requests-limit');
+ if(remain!==null)$('quota').textContent=`Quota quotidien : ${remain} requêtes restantes sur ${limit||'votre forfait'}.`;
+ const data=await r.json();
+ if(!r.ok || (data.errors && Object.keys(data.errors).length)) throw new Error(JSON.stringify(data.errors||`Erreur HTTP ${r.status}`));
+ return data.response||[];
+}
+$('saveKey').onclick=()=>{const k=$('apiKey').value.trim();if(!k)return setStatus('Saisissez d’abord votre clé API.');localStorage.setItem('pimax_api_key',k);$('apiKey').value='';setStatus('Clé enregistrée sur cet appareil.',true)};
+$('testKey').onclick=async()=>{try{await api('/status');setStatus('Connexion API réussie.',true)}catch(e){setStatus('Échec : '+e.message)}};
+async function load(live=false){
+ $('matches').textContent='Chargement des rencontres…';
+ try{
+  const p=live?'?live=all':'?date='+encodeURIComponent($('matchDate').value)+'&timezone=Africa/Abidjan';
+  fixtures=await api('/fixtures'+p);
+  if(!fixtures.length){$('matches').textContent='Aucun match retourné pour cette sélection.';return}
+  $('matches').innerHTML=fixtures.map(f=>{
+   const id=f.fixture.id, home=f.teams.home.name,away=f.teams.away.name;
+   const date=new Date(f.fixture.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+   return `<div class="fixture"><div class="fixture-head"><span>${esc(f.league.name)} • ${esc(f.league.country||'')}</span><span class="badge">${esc(f.fixture.status.short)}</span></div><div class="teams">${esc(home)} <span class="muted">—</span> ${esc(away)}</div><div class="fixture-head"><span>${date}</span><span>${f.goals.home??'-'} : ${f.goals.away??'-'}</span></div><button style="margin-top:10px" onclick="analyse(${id})">Analyser ce match</button></div>`;
+  }).join('');
+ }catch(e){$('matches').textContent='Erreur : '+e.message}
+}
+$('loadMatches').onclick=()=>load(false);$('liveMatches').onclick=()=>load(true);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function analyse(id){
+ $('analysis').textContent='Analyse en cours…';
+ try{
+  const d=await api('/predictions?fixture='+id); if(!d.length)throw new Error('Aucune prédiction fournisseur disponible pour ce match.');
+  const x=d[0],p=x.predictions||{},teams=x.teams||{},comp=x.comparison||{};
+  let html=`<div class="result"><b>${esc(teams.home?.name||'Équipe domicile')} vs ${esc(teams.away?.name||'Équipe extérieure')}</b><br>`;
+  html+=`<span class="metric">Vainqueur potentiel : ${esc(p.winner?.name||'Indéterminé')}</span>`;
+  html+=`<span class="metric">Conseil fournisseur : ${esc(p.advice||'Non disponible')}</span>`;
+  html+=`<span class="metric">Plus/Moins : ${esc(p.under_over||'N/D')}</span>`;
+  html+=`<span class="metric">Buts domicile : ${esc(p.goals?.home||'N/D')}</span><span class="metric">Buts extérieur : ${esc(p.goals?.away||'N/D')}</span>`;
+  if(p.percent)html+=`<p>Probabilités fournisseur : ${Object.entries(p.percent).map(([k,v])=>`${esc(k)} ${esc(v)}`).join(' • ')}</p>`;
+  if(comp.form)html+=`<p class="small">Comparaison de forme : ${esc(JSON.stringify(comp.form))}</p>`;
+  html+=`<p class="small">Source : endpoint Predictions d’API-Football. Cette estimation ne constitue pas une garantie.</p></div>`;
+  $('analysis').innerHTML=html;
+  const hist=JSON.parse(localStorage.getItem('pimax_history')||'[]');hist.unshift({date:new Date().toLocaleString('fr-FR'),match:teams.home?.name+' - '+teams.away?.name,advice:p.advice||'Non disponible'});localStorage.setItem('pimax_history',JSON.stringify(hist.slice(0,15)));renderHistory();
+ }catch(e){$('analysis').textContent='Analyse indisponible : '+e.message}
+}
+function renderHistory(){const h=JSON.parse(localStorage.getItem('pimax_history')||'[]');$('history').innerHTML=h.length?h.map(v=>`<div class="fixture"><b>${esc(v.match)}</b><div class="small">${esc(v.date)} — ${esc(v.advice)}</div></div>`).join(''):'Aucune analyse enregistrée.'}
+renderHistory();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
