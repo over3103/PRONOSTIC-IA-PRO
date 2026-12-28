@@ -1,0 +1,32 @@
+PRONOSTIC IA PRO MAX — INSTALLATION
+
+CONTENU
+- index.html : application web
+- manifest.webmanifest : paramètres d'installation PWA
+- sw.js : cache local de l'interface
+- LISEZ-MOI.txt : ce guide
+
+MISE EN LIGNE SUR GITHUB
+1. Ouvrez votre dépôt : https://github.com/over3103/PRONOSTIC-IA-PRO
+2. Dans l'onglet Code, ouvrez le dossier racine.
+3. Ajoutez les 4 fichiers de cette archive à la racine (pas dans un sous-dossier).
+4. Remplacez les anciens fichiers portant les mêmes noms.
+5. Validez avec Commit changes.
+6. Attendez la publication GitHub Pages, puis ouvrez :
+   https://over3103.github.io/PRONOSTIC-IA-PRO/
+
+CONFIGURATION API
+1. Dans le site, collez votre clé API-Football puis cliquez Enregistrer.
+2. Cliquez Tester.
+3. Choisissez une date et cliquez Afficher les matchs.
+4. Cliquez Analyser ce match pour demander les prédictions du fournisseur.
+
+SÉCURITÉ
+La clé n'est pas écrite dans les fichiers GitHub. Elle est conservée dans le stockage local du navigateur sur l'appareil utilisé. Cela évite de l'exposer dans le dépôt, mais ce n'est pas une architecture sécurisée pour un service public multi-utilisateur : pour une exploitation commerciale, utilisez un serveur intermédiaire qui garde la clé secrète. Ne partagez jamais la clé.
+
+LIMITES
+- L'application utilise l'API-Football v3 et les endpoints fixtures, status et predictions.
+- Les requêtes consomment le quota de votre abonnement. La consultation des matchs et chaque analyse peuvent consommer des appels.
+- Le quota et les données disponibles dépendent de votre forfait et des compétitions couvertes.
+- Les prédictions sont des estimations, jamais des garanties de gains.
+- Cette version est une base fonctionnelle statique GitHub Pages. Elle ne contient pas de compte utilisateur, paiement, abonnement ni backend privé.
