@@ -1,40 +1,110 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071321"><meta name="description" content="Analyses probabilistes et statistiques football"><link rel="manifest" href="./manifest.webmanifest"><title>PRONOSTIC IA PRO</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>PRONOSTIC IA PRO MAX</title>
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#071321;--p:#10263d;--p2:#15314b;--line:#29465f;--gold:#f0c66a;--txt:#edf4fb;--muted:#a5b8ca;--green:#50d5a2;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#173653,#071321 58%);color:var(--txt);font:14px system-ui,Arial}header{position:sticky;top:0;z-index:3;background:#071321ed;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:14px 18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px}h1{font-size:19px;letter-spacing:1px;margin:0}.sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:4px}main{max-width:1160px;margin:18px auto;padding:0 14px 40px}.hero,.card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(150deg,var(--p2),var(--p));padding:16px;margin-bottom:13px}.hero{background:linear-gradient(120deg,#18354d,#102238,#29351f)}.hero h2,h2,h3{color:var(--gold);margin:0 0 10px}.hero p,.small{color:var(--muted);font-size:11px;line-height:1.55}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{white-space:nowrap;background:#142b43;color:var(--muted);border:1px solid var(--line);padding:10px 13px;border-radius:10px;font-weight:bold}.tab.active,.primary{background:var(--gold);color:#1b170e}.panel{display:none}.panel.active{display:block}.grid,.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px}input{width:100%;background:#081827;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:11px;font-size:14px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer}.secondary{background:#1b3a57;color:var(--txt);border:1px solid var(--line)}.danger{background:#48252c;color:#ffd7d7}.status{font-size:11px;color:var(--muted);padding:8px 0}.ok{color:var(--green)}.err{color:var(--red)}.match{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#091a2b;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.match small{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#081827;border:1px solid var(--line);padding:12px 5px;border-radius:10px;text-align:center}.metric b{display:block;color:var(--gold);font-size:21px}.metric span{font-size:10px;color:var(--muted)}.market{margin:12px 0}.markethead{display:flex;justify-content:space-between}.markethead strong{color:var(--green)}.bar{height:7px;background:#263d55;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--gold)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}.scroll{overflow:auto}.empty{text-align:center;padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}@media(max-width:650px){.grid,.row{grid-template-columns:1fr}.match{align-items:flex-start;flex-direction:column}}
-</style></head><body><header><div class="wrap brand"><div class="logo">⚽</div><div><h1>PRONOSTIC IA PRO</h1><div class="sub">FOOTBALL DATA · PROBABILITÉS · ANALYSES</div></div></div></header><main>
-<div class="hero"><h2>Décider avec les données, pas avec les certitudes.</h2><p>Calendrier, statistiques, classements et estimations probabilistes. Les données sont affichées lorsqu'elles sont réellement disponibles chez le fournisseur.</p></div>
-<nav class="tabs"><button class="tab active" data-tab="matches">Matchs</button><button class="tab" data-tab="analysis">Analyse</button><button class="tab" data-tab="standings">Classements</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="tickets">Tickets</button><button class="tab" data-tab="settings">Configuration</button></nav>
-<section id="matches" class="panel active"><div class="card"><h2>Calendrier & direct</h2><div class="row"><div><label>Date</label><input id="date" type="date"></div><div><label>Filtre championnat</label><input id="filter" placeholder="Premier League..."></div></div><div class="btns"><button class="primary" id="fixturesBtn">Charger les matchs</button><button class="secondary" id="liveBtn">Matchs en direct</button></div><div id="fixturesStatus" class="status"></div><div id="fixtures" class="empty">Configurez le Worker pour commencer.</div></div></section>
-<section id="analysis" class="panel"><div class="card"><h2>Analyse de rencontre</h2><p id="selected" class="small">Choisissez un match ou saisissez les équipes et les buts attendus.</p><div class="grid"><div><label>Domicile</label><input id="home" placeholder="Équipe domicile"></div><div><label>Extérieur</label><input id="away" placeholder="Équipe extérieur"></div></div><div class="row"><div><label>Buts attendus domicile (λ)</label><input id="lh" type="number" min=".05" max="6" step=".05" value="1.45"></div><div><label>Buts attendus extérieur (λ)</label><input id="la" type="number" min=".05" max="6" step=".05" value="1.10"></div></div><div class="btns"><button class="primary" id="calcBtn">Calculer</button><button class="secondary" id="statsBtn">Importer moyennes saisonnières</button><button class="secondary" id="extrasBtn">H2H & absences</button></div><div id="analysisStatus" class="status"></div></div><div id="results"></div></section>
-<section id="standings" class="panel"><div class="card"><h2>Classements</h2><div class="row"><div><label>Nom ou ID compétition</label><input id="league" placeholder="39"></div><div><label>Saison</label><input id="season" type="number"></div></div><button class="primary" id="rankBtn">Afficher</button><div id="rankStatus" class="status"></div><div id="rankTable" class="scroll"></div></div></section>
-<section id="history" class="panel"><div class="card"><h2>Historique local</h2><p class="small">Les 100 dernières analyses sont conservées sur cet appareil.</p><div class="btns"><button class="secondary" id="csvBtn">Exporter CSV</button><button class="danger" id="clearHistory">Effacer</button></div><div id="historyList"></div></div></section>
-<section id="tickets" class="panel"><div class="card"><h2>Constructeur de ticket</h2><p class="small">Le calcul combiné suppose l'indépendance des événements, ce qui est souvent faux pour des marchés corrélés.</p><div id="ticketList" class="empty">Aucune sélection.</div><div id="ticketTotal" class="status"></div><button class="secondary" id="clearTicket">Vider le ticket</button></div><div class="card"><h2>Gestion du risque</h2><p class="small">Fixez des limites, ne poursuivez jamais les pertes et ne misez pas l'argent nécessaire aux dépenses essentielles.</p></div></section>
-<section id="settings" class="panel"><div class="card"><h2>Connexion sécurisée</h2><p class="small">La clé API-Football est conservée dans Cloudflare, jamais dans cette page publique.</p><label>URL de ton Cloudflare Worker</label><input id="workerUrl" placeholder="https://pronostic-ia-pro-api.xxx.workers.dev"><div class="btns"><button class="primary" id="saveWorker">Enregistrer</button><button class="secondary" id="testWorker">Tester</button></div><div id="apiStatus" class="status"></div><p class="small">Cloudflare doit contenir le secret <b>API_FOOTBALL_KEY</b> et la variable <b>ALLOWED_ORIGIN=https://over3103.github.io</b>.</p></div></section>
-<footer>PRONOSTIC IA PRO · Estimations statistiques, jamais garanties.</footer></main>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142842;--gold:#f4c45e;--text:#edf3fb;--muted:#9eb0c7;--line:#29405c;--green:#35c98a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#07111f,#0b1d31 60%,#10182a);color:var(--text);font:15px system-ui,Arial,sans-serif}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#07111feF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:clamp(19px,4vw,27px)}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 50px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:linear-gradient(145deg,var(--panel),#0c192a);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 12px 30px #0002}
+h2{font-size:17px;margin:0 0 13px;color:var(--gold)}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#091728;color:var(--text);width:100%}
+button{background:var(--gold);color:#17202d;font-weight:800;border:0;cursor:pointer}button.secondary{background:#203852;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;align-items:end}.row>*{flex:1}.status{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.5}
+.fixture{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#0a192b}.fixture-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.teams{font-size:16px;font-weight:800;margin:9px 0}.league{color:var(--gold);font-size:12px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#1c3850;color:#c9d9ec}.result{background:#0a1828;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.metric{display:inline-block;margin:5px 5px 0 0;padding:8px 10px;background:#142943;border-radius:9px;font-size:13px}.good{color:var(--green)}.warning{color:var(--gold)}.muted{color:var(--muted)}.hidden{display:none}.small{font-size:12px;color:var(--muted);line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}header{position:static}}
+</style>
+</head>
+<body>
+<header><div class="brand">PRONOSTIC <span>IA PRO MAX</span></div><div class="tag">Analyse footballistique • Statistiques • Probabilités</div></header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>⚙️ Configuration API</h2>
+<label>Votre clé API-Football</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="Collez votre clé API ici">
+<div class="row" style="margin-top:10px"><button id="saveKey">Enregistrer la clé</button><button class="secondary" id="testKey">Tester</button></div>
+<div id="apiStatus" class="status">La clé est conservée uniquement dans le stockage local de ce navigateur. Ne la publiez jamais sur GitHub.</div>
+</section>
+<section class="card">
+<h2>📅 Rencontres</h2>
+<label>Date des matchs</label><input id="matchDate" type="date">
+<div class="row" style="margin-top:10px"><button id="loadMatches">Afficher les matchs</button><button class="secondary" id="liveMatches">En direct</button></div>
+<div id="quota" class="status">Quota API : disponible après une requête.</div>
+</section>
+</div>
+<section class="card">
+<h2>⚽ Matchs disponibles</h2><div id="matches" class="small">Enregistrez votre clé API puis chargez les rencontres.</div>
+</section>
+<section class="card">
+<h2>🧠 Analyse avancée</h2>
+<div id="analysis" class="small">Sélectionnez « Analyser » sur une rencontre pour obtenir les données disponibles et les probabilités du fournisseur.</div>
+</section>
+<section class="card">
+<h2>📌 Historique local</h2><div id="history" class="small">Vos analyses enregistrées apparaîtront ici sur cet appareil.</div>
+</section>
+<div class="card small"><b class="warning">Important :</b> les probabilités sont des estimations statistiques, pas des certitudes. Aucun pronostic ne garantit un gain. Vérifiez les compositions, blessures, cotes et informations récentes avant toute décision. L'API peut ne pas couvrir toutes les compétitions ou toutes les statistiques.</div>
+</main>
+<footer>PRONOSTIC IA PRO MAX • Outil d'aide à l'analyse — Jouez de manière responsable.</footer>
 <script>
-const $=id=>document.getElementById(id),K='pip3_',pct=x=>(x*100).toFixed(1)+'%',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let selected=null,fixtures=[],ticket=[];$('date').value=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Abidjan'});$('season').value=new Date().getFullYear();$('workerUrl').value=localStorage.getItem(K+'worker')||'';
-function msg(id,s,c=''){ $(id).innerHTML=`<span class="${c}">${esc(s)}</span>`}
-function tab(id){document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));document.querySelector(`[data-tab="${id}"]`).classList.add('active');$(id).classList.add('active');if(id==='history')renderHistory();if(id==='tickets')renderTicket()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function base(){return(localStorage.getItem(K+'worker')||'').replace(/\/+$/,'')}
-async function api(path){if(!base())throw Error('Configurez l’URL du Worker.');let r=await fetch(base()+path);let j=await r.json();if(!r.ok||j.error)throw Error(j.error||'Erreur serveur');return j.response??j}
-$('saveWorker').onclick=()=>{let u=$('workerUrl').value.trim().replace(/\/+$/,'');if(!/^https:\/\/[a-z0-9.-]+$/i.test(u)){msg('apiStatus','URL HTTPS invalide.','err');return}localStorage.setItem(K+'worker',u);msg('apiStatus','URL enregistrée.','ok')};
-$('testWorker').onclick=async()=>{try{let x=await api('/api/health');msg('apiStatus','Connexion réussie : '+x.service,'ok')}catch(e){msg('apiStatus',e.message,'err')}};
-$('fixturesBtn').onclick=async()=>{msg('fixturesStatus','Chargement…');try{fixtures=await api('/api/fixtures?date='+$('date').value+'&timezone=Africa%2FAbidjan');renderFixtures();msg('fixturesStatus',fixtures.length+' matchs retournés.','ok')}catch(e){msg('fixturesStatus',e.message,'err')}};
-$('liveBtn').onclick=async()=>{msg('fixturesStatus','Chargement du direct…');try{fixtures=await api('/api/fixtures?live=all');renderFixtures();msg('fixturesStatus',fixtures.length+' matchs en direct.','ok')}catch(e){msg('fixturesStatus',e.message,'err')}};
-$('filter').oninput=renderFixtures;
-function renderFixtures(){let f=$('filter').value.toLowerCase(),a=fixtures.filter(x=>!f||(x.league?.name||'').toLowerCase().includes(f));$('fixtures').className='';$('fixtures').innerHTML=a.map(x=>`<div class="match"><div><small>${esc(x.league?.country)} · ${esc(x.league?.name)} · ${x.fixture?.date?new Date(x.fixture.date).toLocaleString('fr-FR',{timeZone:'Africa/Abidjan'}):''}</small><br><b>${esc(x.teams?.home?.name)} – ${esc(x.teams?.away?.name)}</b><br><small>${esc(x.fixture?.status?.long)} · ${x.goals?.home??'—'} - ${x.goals?.away??'—'}</small></div><button class="primary" data-id="${x.fixture.id}">Analyser</button></div>`).join('')||'<div class="empty">Aucun match correspondant.</div>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected=fixtures.find(x=>x.fixture.id==b.dataset.id);$('home').value=selected.teams.home.name;$('away').value=selected.teams.away.name;$('selected').textContent=selected.teams.home.name+' – '+selected.teams.away.name+' · '+selected.league.name;tab('analysis')})}
-function n(x){let v=parseFloat(String(x??'').replace(',','.'));return Number.isFinite(v)?v:NaN}function fact(x){let a=1;for(let i=2;i<=x;i++)a*=i;return a}function pois(k,l){return Math.exp(-l)*Math.pow(l,k)/fact(k)}
-function addPick(name,p,match){ticket.push({name,p,match});renderTicket();tab('tickets')}
-function market(label,p,match){return `<div class="market"><div class="markethead"><span>${label}</span><strong>${pct(p)}</strong></div><div class="bar"><i style="width:${Math.min(100,p*100)}%"></i></div><button class="secondary" data-p="${p}" data-label="${encodeURIComponent(label)}" data-match="${encodeURIComponent(match)}">Ajouter au ticket</button></div>`}
-$('calcBtn').onclick=()=>{let h=$('home').value||'Domicile',a=$('away').value||'Extérieur',lh=n($('lh').value),la=n($('la').value);if(!(lh>=.05&&lh<=6&&la>=.05&&la<=6)){msg('analysisStatus','Valeurs λ comprises entre 0,05 et 6.','err');return}let ph=Array.from({length:13},(_,i)=>pois(i,lh)),pa=Array.from({length:13},(_,i)=>pois(i,la)),w=0,d=0,l=0,btts=0,overs={15:0,25:0,35:0,45:0},scores=[],mass=0;for(let i=0;i<13;i++)for(let j=0;j<13;j++){let p=ph[i]*pa[j];mass+=p;if(i>j)w+=p;else if(i===j)d+=p;else l+=p;if(i&&j)btts+=p;for(let t of [15,25,35,45])if(i+j>=t/10)overs[t]+=p;scores.push({s:i+' - '+j,p})}scores.sort((x,y)=>y.p-x.p);let match=h+' – '+a;$('results').innerHTML=`<div class="card"><h2>Probabilités · ${esc(match)}</h2><div class="metrics"><div class="metric"><b>${pct(w)}</b><span>Victoire domicile</span></div><div class="metric"><b>${pct(d)}</b><span>Nul</span></div><div class="metric"><b>${pct(l)}</b><span>Victoire extérieur</span></div></div><h3>Marchés</h3>${market('Plus de 1,5 but',overs[15],match)}${market('Plus de 2,5 buts',overs[25],match)}${market('Plus de 3,5 buts',overs[35],match)}${market('Plus de 4,5 buts',overs[45],match)}${market('Moins de 2,5 buts',1-overs[25],match)}${market('Les deux équipes marquent',btts,match)}${market('Double chance 1X',w+d,match)}${market('Double chance X2',d+l,match)}<h3>Scores exacts</h3><table><tr><th>Score</th><th>Probabilité</th></tr>${scores.slice(0,10).map(x=>`<tr><td>${x.s}</td><td>${pct(x.p)}</td></tr>`).join('')}</table><p class="small">λ domicile ${lh.toFixed(2)} · λ extérieur ${la.toFixed(2)} · masse couverte ${(mass*100).toFixed(3)}%. Modèle Poisson indépendant tronqué à 12 buts.</p></div>`;document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>addPick(decodeURIComponent(b.dataset.label),n(b.dataset.p),decodeURIComponent(b.dataset.match)));msg('analysisStatus','Calcul terminé. Estimation statistique, pas une certitude.','ok');let hist=JSON.parse(localStorage.getItem(K+'history')||'[]');hist.unshift({date:new Date().toISOString(),home:h,away:a,lh,la,w,d,l,over25:overs[25]});localStorage.setItem(K+'history',JSON.stringify(hist.slice(0,100)))};
-$('statsBtn').onclick=async()=>{if(!selected){msg('analysisStatus','Sélectionnez un match du calendrier.','err');return}try{msg('analysisStatus','Import des statistiques…');let L=selected.league.id,S=selected.league.season,H=selected.teams.home.id,A=selected.teams.away.id,[hr,ar]=await Promise.all([api(`/api/team-statistics?league=${L}&season=${S}&team=${H}`),api(`/api/team-statistics?league=${L}&season=${S}&team=${A}`)]),h=hr[0],a=ar[0];let hgf=n(h?.goals?.for?.average?.home),hga=n(h?.goals?.against?.average?.home),agf=n(a?.goals?.for?.average?.away),aga=n(a?.goals?.against?.average?.away);if(![hgf,hga,agf,aga].every(Number.isFinite))throw Error('Moyennes indisponibles pour ce championnat.');$('lh').value=((hgf+aga)/2).toFixed(2);$('la').value=((agf+hga)/2).toFixed(2);msg('analysisStatus','Moyennes saisonnières importées.','ok');$('calcBtn').click()}catch(e){msg('analysisStatus',e.message,'err')}};
-$('extrasBtn').onclick=async()=>{if(!selected){msg('analysisStatus','Choisissez un match d’abord.','err');return}let id=selected.fixture.id,teams=selected.teams;let out=[];for(let [label,path] of [['H2H',`/api/headtohead?h2h=${teams.home.id}-${teams.away.id}&last=10`],['Absences',`/api/injuries?fixture=${id}`]]){try{let r=await api(path);out.push(`<div class="card"><h3>${label} · ${r.length} donnée(s)</h3><pre class="small" style="white-space:pre-wrap">${esc(JSON.stringify(r.slice(0,8),null,2))}</pre></div>`)}catch(e){out.push(`<div class="card"><h3>${label}</h3><p class="small">${esc(e.message)}</p></div>`)}}$('results').insertAdjacentHTML('beforeend',out.join(''));msg('analysisStatus','Données complémentaires disponibles selon couverture API.','ok')};
-$('rankBtn').onclick=async()=>{try{msg('rankStatus','Chargement…');let s=$('season').value,q=$('league').value.trim(),ls=await api('/api/leagues?search='+encodeURIComponent(q)+'&season='+s);if(!ls.length)throw Error('Championnat introuvable.');let l=ls[0].league,r=await api(`/api/standings?league=${l.id}&season=${s}`),rows=r[0]?.league?.standings?.flat()||[];$('rankTable').innerHTML=`<h3>${esc(l.name)} · ${esc(l.country)}</h3><table><tr><th>#</th><th>Équipe</th><th>MJ</th><th>Pts</th><th>Diff.</th><th>Forme</th></tr>${rows.map(x=>`<tr><td>${x.rank}</td><td>${esc(x.team.name)}</td><td>${x.all.played}</td><td>${x.points}</td><td>${x.goalsDiff}</td><td>${esc(x.form||'—')}</td></tr>`).join('')}</table>`;msg('rankStatus',rows.length+' équipes affichées.','ok')}catch(e){msg('rankStatus',e.message,'err')}};
-function renderHistory(){let h=JSON.parse(localStorage.getItem(K+'history')||'[]');$('historyList').innerHTML=h.length?'<div class="scroll"><table><tr><th>Date</th><th>Match</th><th>λ</th><th>1/N/2</th><th>+2,5</th></tr>'+h.map(x=>`<tr><td>${new Date(x.date).toLocaleString('fr-FR')}</td><td>${esc(x.home)} – ${esc(x.away)}</td><td>${x.lh}/${x.la}</td><td>${pct(x.w)}/${pct(x.d)}/${pct(x.l)}</td><td>${pct(x.over25)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Aucune analyse.</div>'}
-$('clearHistory').onclick=()=>{localStorage.removeItem(K+'history');renderHistory()};$('csvBtn').onclick=()=>{let h=JSON.parse(localStorage.getItem(K+'history')||'[]'),rows=[['date','home','away','lambda_home','lambda_away','home_win','draw','away_win','over25'],...h.map(x=>[x.date,x.home,x.away,x.lh,x.la,x.w,x.d,x.l,x.over25])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='historique-pronostic.csv';a.click();URL.revokeObjectURL(a.href)};
-function renderTicket(){$('ticketList').innerHTML=ticket.length?ticket.map((x,i)=>`<div class="match"><span>${esc(x.name)} · ${pct(x.p)} <small>${esc(x.match)}</small></span><button class="danger" data-remove="${i}">Retirer</button></div>`).join(''):'Aucune sélection.';document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{ticket.splice(+b.dataset.remove,1);renderTicket()});let p=ticket.reduce((a,x)=>a*x.p,1);$('ticketTotal').textContent=ticket.length?`Probabilité combinée théorique ${pct(p)} · cote juste ${(1/p).toFixed(2)}`:''}
-$('clearTicket').onclick=()=>{ticket=[];renderTicket()};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+const API='https://v3.football.api-sports.io';
+const $=id=>document.getElementById(id);
+let fixtures=[];
+const today=new Date(); $('matchDate').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function key(){return localStorage.getItem('pimax_api_key')||$('apiKey').value.trim()}
+function setStatus(t,ok=false){$('apiStatus').textContent=t;$('apiStatus').className='status '+(ok?'good':'warning')}
+async function api(path){
+ const k=key(); if(!k) throw new Error('Veuillez enregistrer votre clé API.');
+ const r=await fetch(API+path,{method:'GET',headers:{'x-apisports-key':k}});
+ const remain=r.headers.get('x-ratelimit-requests-remaining'); const limit=r.headers.get('x-ratelimit-requests-limit');
+ if(remain!==null)$('quota').textContent=`Quota quotidien : ${remain} requêtes restantes sur ${limit||'votre forfait'}.`;
+ const data=await r.json();
+ if(!r.ok || (data.errors && Object.keys(data.errors).length)) throw new Error(JSON.stringify(data.errors||`Erreur HTTP ${r.status}`));
+ return data.response||[];
+}
+$('saveKey').onclick=()=>{const k=$('apiKey').value.trim();if(!k)return setStatus('Saisissez d’abord votre clé API.');localStorage.setItem('pimax_api_key',k);$('apiKey').value='';setStatus('Clé enregistrée sur cet appareil.',true)};
+$('testKey').onclick=async()=>{try{await api('/status');setStatus('Connexion API réussie.',true)}catch(e){setStatus('Échec : '+e.message)}};
+async function load(live=false){
+ $('matches').textContent='Chargement des rencontres…';
+ try{
+  const p=live?'?live=all':'?date='+encodeURIComponent($('matchDate').value)+'&timezone=Africa/Abidjan';
+  fixtures=await api('/fixtures'+p);
+  if(!fixtures.length){$('matches').textContent='Aucun match retourné pour cette sélection.';return}
+  $('matches').innerHTML=fixtures.map(f=>{
+   const id=f.fixture.id, home=f.teams.home.name,away=f.teams.away.name;
+   const date=new Date(f.fixture.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+   return `<div class="fixture"><div class="fixture-head"><span>${esc(f.league.name)} • ${esc(f.league.country||'')}</span><span class="badge">${esc(f.fixture.status.short)}</span></div><div class="teams">${esc(home)} <span class="muted">—</span> ${esc(away)}</div><div class="fixture-head"><span>${date}</span><span>${f.goals.home??'-'} : ${f.goals.away??'-'}</span></div><button style="margin-top:10px" onclick="analyse(${id})">Analyser ce match</button></div>`;
+  }).join('');
+ }catch(e){$('matches').textContent='Erreur : '+e.message}
+}
+$('loadMatches').onclick=()=>load(false);$('liveMatches').onclick=()=>load(true);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function analyse(id){
+ $('analysis').textContent='Analyse en cours…';
+ try{
+  const d=await api('/predictions?fixture='+id); if(!d.length)throw new Error('Aucune prédiction fournisseur disponible pour ce match.');
+  const x=d[0],p=x.predictions||{},teams=x.teams||{},comp=x.comparison||{};
+  let html=`<div class="result"><b>${esc(teams.home?.name||'Équipe domicile')} vs ${esc(teams.away?.name||'Équipe extérieure')}</b><br>`;
+  html+=`<span class="metric">Vainqueur potentiel : ${esc(p.winner?.name||'Indéterminé')}</span>`;
+  html+=`<span class="metric">Conseil fournisseur : ${esc(p.advice||'Non disponible')}</span>`;
+  html+=`<span class="metric">Plus/Moins : ${esc(p.under_over||'N/D')}</span>`;
+  html+=`<span class="metric">Buts domicile : ${esc(p.goals?.home||'N/D')}</span><span class="metric">Buts extérieur : ${esc(p.goals?.away||'N/D')}</span>`;
+  if(p.percent)html+=`<p>Probabilités fournisseur : ${Object.entries(p.percent).map(([k,v])=>`${esc(k)} ${esc(v)}`).join(' • ')}</p>`;
+  if(comp.form)html+=`<p class="small">Comparaison de forme : ${esc(JSON.stringify(comp.form))}</p>`;
+  html+=`<p class="small">Source : endpoint Predictions d’API-Football. Cette estimation ne constitue pas une garantie.</p></div>`;
+  $('analysis').innerHTML=html;
+  const hist=JSON.parse(localStorage.getItem('pimax_history')||'[]');hist.unshift({date:new Date().toLocaleString('fr-FR'),match:teams.home?.name+' - '+teams.away?.name,advice:p.advice||'Non disponible'});localStorage.setItem('pimax_history',JSON.stringify(hist.slice(0,15)));renderHistory();
+ }catch(e){$('analysis').textContent='Analyse indisponible : '+e.message}
+}
+function renderHistory(){const h=JSON.parse(localStorage.getItem('pimax_history')||'[]');$('history').innerHTML=h.length?h.map(v=>`<div class="fixture"><b>${esc(v.match)}</b><div class="small">${esc(v.date)} — ${esc(v.advice)}</div></div>`).join(''):'Aucune analyse enregistrée.'}
+renderHistory();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
